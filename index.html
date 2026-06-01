@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Calm Matcha</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&family=Cormorant:ital,wght@1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0f4ef;
+    --paper: #fafcf9;
+    --sage: #4a6741;
+    --sage-light: #6b8f61;
+    --sage-pale: #c8d9c4;
+    --sage-mist: #e8f0e6;
+    --matcha: #7a9e5f;
+    --gold: #b08d4a;
+    --text: #2a3528;
+    --muted: #7a8e76;
+    --soft: #a8bda4;
+    --done-bg: rgba(74,103,65,0.08);
+    --border: rgba(74,103,65,0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html { font-size: 18.5px; }
+  @media (min-width: 480px) { html { font-size: 19px; } }
+
+  body {
+    background: var(--bg);
+    background-image:
+      radial-gradient(ellipse 70% 50% at 15% 0%, rgba(122,158,95,0.12) 0%, transparent 55%),
+      radial-gradient(ellipse 50% 60% at 90% 100%, rgba(74,103,65,0.1) 0%, transparent 55%);
+    min-height: 100vh;
+    font-family: 'Jost', sans-serif;
+    color: var(--text);
+    padding: 0 1rem 6rem;
+    /* Prevent horizontal scroll */
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 2rem 0 1.5rem;
+    /* Stack vertically on mobile, side-by-side on wider screens */
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .hero-left { flex: 1; min-width: 0; }
+
+  .eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--matcha);
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 20px; height: 1px;
+    background: var(--matcha);
+    opacity: 0.6;
+    flex-shrink: 0;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 300;
+    font-size: clamp(2rem, 9vw, 3.4rem);
+    line-height: 1.1;
+    color: var(--sage);
+    letter-spacing: -0.01em;
+    margin-bottom: 0.4rem;
+    /* Prevent overflow */
+    word-break: break-word;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--matcha);
+    font-weight: 300;
+  }
+
+  .hero-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+    font-weight: 300;
+    margin-top: 0.6rem;
+  }
+
+  .leaf-art {
+    width: 60px; height: 75px;
+    opacity: 0.15;
+    flex-shrink: 0;
+  }
+
+  /* Language toggle — bottom of hero on mobile */
+  .lang-toggle {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 3px;
+    display: flex;
+    align-self: flex-start;
+    box-shadow: 0 2px 10px rgba(74,103,65,0.08);
+  }
+  .lang-btn {
+    background: none; border: none; cursor: pointer;
+    font-family: 'Jost', sans-serif; font-weight: 500;
+    font-size: 0.7rem; letter-spacing: 0.1em;
+    text-transform: uppercase;
+    /* Larger touch target */
+    padding: 0.45rem 1.1rem;
+    border-radius: 99px;
+    color: var(--muted); transition: all 0.2s;
+    min-height: 36px;
+    display: flex; align-items: center;
+  }
+  .lang-btn.active { background: var(--sage); color: white; }
+
+  /* ── CONTAINER ── */
+  .container { max-width: 560px; margin: 0 auto; }
+
+  /* ── BENEFIT PILLS ── */
+  .benefits {
+    display: flex; flex-wrap: wrap; gap: 0.45rem;
+    margin-bottom: 1.5rem;
+  }
+  .pill {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.72rem;
+    color: var(--sage);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .pill-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--matcha); flex-shrink: 0; }
+
+  /* ── META ROW ── */
+  .meta-row {
+    display: flex; align-items: center; justify-content: space-between;
+    background: white; border: 1px solid var(--border);
+    border-radius: 14px; padding: 0.85rem 1rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 14px rgba(74,103,65,0.06);
+    gap: 0.5rem;
+  }
+  .meta-info { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+  .meta-item { text-align: center; }
+  .meta-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--sage);
+    line-height: 1;
+  }
+  .meta-label {
+    font-size: 0.55rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--muted);
+    margin-top: 0.2rem;
+  }
+  .servings-ctrl { display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0; }
+  .srv-btn {
+    /* Large tap target */
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--sage-mist); border: 1px solid var(--border);
+    color: var(--sage); font-size: 1.2rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s; line-height: 1;
+    -webkit-user-select: none; user-select: none;
+  }
+  .srv-btn:active { background: var(--sage-pale); }
+  .srv-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; color: var(--sage);
+    min-width: 1.4rem; text-align: center;
+  }
+  .srv-label {
+    font-size: 0.55rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--muted);
+    text-align: center; margin-top: 0.15rem;
+  }
+
+  /* ── SECTION HEADER ── */
+  .sec-header {
+    display: flex; align-items: center; gap: 0.8rem;
+    margin-bottom: 0.8rem;
+  }
+  .sec-title {
+    font-family: 'Jost', sans-serif; font-weight: 500;
+    font-size: 0.6rem; letter-spacing: 0.28em;
+    text-transform: uppercase; color: var(--sage);
+    white-space: nowrap;
+  }
+  .sec-line { flex: 1; height: 1px; background: var(--border); }
+
+  /* ── INGREDIENTS ── */
+  .ing-list {
+    background: white; border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+    margin-bottom: 0.6rem;
+    box-shadow: 0 2px 14px rgba(74,103,65,0.06);
+  }
+  .ing-row {
+    display: flex; align-items: flex-start; gap: 0.85rem;
+    /* Generous touch target */
+    padding: 1rem 1rem;
+    border-bottom: 1px solid rgba(74,103,65,0.07);
+    cursor: pointer; transition: background 0.15s;
+    min-height: 52px;
+  }
+  .ing-row:last-child { border-bottom: none; }
+  .ing-row:active { background: var(--sage-mist); }
+  .ing-row.got { background: var(--done-bg); }
+  .ing-check {
+    /* Large touch-friendly checkbox */
+    width: 24px; height: 24px; min-width: 24px;
+    border-radius: 50%; border: 1.5px solid var(--sage-pale);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.65rem; color: white; transition: all 0.2s;
+    margin-top: 1px;
+  }
+  .ing-row.got .ing-check { background: var(--sage); border-color: var(--sage); }
+  .ing-body { flex: 1; min-width: 0; }
+  .ing-name {
+    font-size: 0.9rem; color: var(--text);
+    font-weight: 400; line-height: 1.3; transition: color 0.2s;
+    /* Prevent long words from overflowing */
+    word-break: break-word;
+  }
+  .ing-row.got .ing-name { color: var(--soft); text-decoration: line-through; text-decoration-color: var(--sage-pale); }
+  .ing-why {
+    font-size: 0.7rem; color: var(--muted);
+    margin-top: 0.2rem; line-height: 1.45;
+    font-style: italic;
+  }
+  .ing-qty {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem; color: var(--matcha);
+    white-space: nowrap; text-align: right;
+    padding-top: 2px; flex-shrink: 0;
+  }
+  .ing-row.got .ing-qty { color: var(--soft); }
+
+  .ing-progress {
+    font-size: 0.75rem; color: var(--muted);
+    font-style: italic; text-align: right;
+    margin-bottom: 1.5rem; margin-top: 0.4rem;
+    min-height: 1.1rem;
+  }
+  .ing-progress.complete { color: var(--sage); font-style: normal; font-weight: 500; }
+
+  /* ── STEPS ── */
+  .steps-list { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem; }
+  .step {
+    background: white; border: 1px solid var(--border);
+    border-radius: 14px;
+    /* Padding adjusted for touch */
+    padding: 1rem;
+    cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 0.85rem;
+    box-shadow: 0 2px 10px rgba(74,103,65,0.04);
+  }
+  .step:active { border-color: var(--sage-pale); }
+  .step.done { background: var(--done-bg); border-color: rgba(74,103,65,0.2); }
+  .step.active { border-color: var(--matcha); box-shadow: 0 3px 18px rgba(122,158,95,0.15); }
+  .step-num {
+    /* Larger tap area */
+    width: 30px; height: 30px;
+    border-radius: 50%; border: 1.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Jost', sans-serif; font-size: 0.72rem; font-weight: 500;
+    color: var(--muted); transition: all 0.2s;
+    grid-row: 1; flex-shrink: 0;
+  }
+  .step.done .step-num { background: var(--sage); border-color: var(--sage); color: white; font-size: 0.62rem; }
+  .step.active .step-num { background: var(--matcha); border-color: var(--matcha); color: white; }
+  .step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 400;
+    color: var(--text); grid-row: 1; align-self: center;
+    transition: color 0.2s; word-break: break-word;
+  }
+  .step.done .step-title { color: var(--muted); }
+  .step-body {
+    grid-column: 2; grid-row: 2;
+    font-size: 0.86rem; line-height: 1.7;
+    color: var(--muted); margin-top: 0.4rem;
+    font-weight: 300; word-break: break-word;
+  }
+  .step.active .step-body { color: var(--text); }
+  .step.done .step-body { color: var(--soft); }
+
+  /* Timer — full width on mobile for easy tapping */
+  .timer-wrap {
+    grid-column: 1 / -1;
+    display: flex; align-items: center; gap: 0.6rem;
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid rgba(74,103,65,0.08);
+  }
+  .timer-display {
+    font-family: 'Jost', sans-serif; font-size: 1rem; font-weight: 500;
+    color: var(--matcha); background: var(--sage-mist);
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 0.45rem 0.9rem; min-width: 4.2rem; text-align: center;
+    letter-spacing: 0.08em;
+  }
+  .timer-btn {
+    background: none; border: 1px solid var(--border);
+    border-radius: 10px; color: var(--muted);
+    /* Large touch target */
+    font-size: 0.82rem; padding: 0.45rem 0.9rem;
+    min-height: 40px;
+    cursor: pointer; transition: all 0.2s;
+    font-family: 'Jost', sans-serif; font-weight: 400;
+    display: flex; align-items: center;
+  }
+  .timer-btn:active { border-color: var(--sage); color: var(--sage); }
+  .timer-btn.running { color: #c05030; border-color: rgba(192,80,48,0.3); }
+
+  /* ── BENEFIT CARD ── */
+  .benefit-card {
+    background: linear-gradient(135deg, var(--sage) 0%, var(--sage-light) 100%);
+    border-radius: 16px; padding: 1.3rem 1.3rem;
+    margin-bottom: 1.5rem; color: white;
+    position: relative; overflow: hidden;
+  }
+  .benefit-card::before {
+    content: '';
+    position: absolute; top: -30px; right: -30px;
+    width: 120px; height: 120px; border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    pointer-events: none;
+  }
+  .bc-title {
+    font-size: 0.58rem; letter-spacing: 0.25em;
+    text-transform: uppercase; opacity: 0.7;
+    margin-bottom: 1rem; font-weight: 500;
+  }
+  .bc-items { display: flex; flex-direction: column; gap: 0.75rem; }
+  .bc-item { display: flex; gap: 0.8rem; align-items: flex-start; }
+  .bc-icon { font-size: 1rem; margin-top: 0.05rem; flex-shrink: 0; }
+  .bc-text { font-size: 0.84rem; line-height: 1.6; opacity: 0.9; font-weight: 300; }
+
+  /* ── NOTES ── */
+  .notes-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.1rem 1.2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 10px rgba(74,103,65,0.04);
+  }
+  .note-item {
+    display: flex; gap: 0.7rem;
+    font-size: 0.84rem; color: var(--muted);
+    line-height: 1.65; font-weight: 300;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(74,103,65,0.07);
+    word-break: break-word;
+  }
+  .note-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .note-item:first-child { padding-top: 0; }
+  .note-dot { color: var(--matcha); font-size: 0.5rem; margin-top: 0.5rem; flex-shrink: 0; }
+
+  /* ── RESET — large tap target ── */
+  .reset-btn {
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto;
+    background: none; border: 1px solid var(--border);
+    color: var(--muted);
+    /* Full width on mobile for easy tap */
+    width: 100%; max-width: 280px;
+    height: 48px;
+    border-radius: 99px; font-family: 'Jost', sans-serif;
+    font-size: 0.85rem; font-weight: 400; cursor: pointer;
+    transition: all 0.2s; letter-spacing: 0.05em;
+  }
+  .reset-btn:active { border-color: var(--sage); color: var(--sage); }
+
+  /* ── LOVE MESSAGE ── */
+  .love-card {
+    background: linear-gradient(135deg, #fff7ec 0%, #fdeedd 100%);
+    border: 1px solid rgba(176,141,74,0.25);
+    border-radius: 18px;
+    padding: 1.8rem 1.6rem;
+    margin: 2.2rem 0 1.8rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 22px rgba(176,141,74,0.12);
+  }
+  .love-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .love-heart { font-size: 1.6rem; margin-bottom: 0.7rem; }
+  .love-to {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.7rem; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 0.5rem; font-weight: 500;
+  }
+  .love-name {
+    font-family: 'Playfair Display', serif;
+    font-style: italic; font-weight: 400;
+    font-size: 2rem; color: var(--sage);
+    margin-bottom: 0.9rem; line-height: 1.1;
+  }
+  .love-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; line-height: 1.65;
+    color: var(--text); font-weight: 400;
+    max-width: 420px; margin: 0 auto;
+  }
+  .love-sign {
+    font-family: 'Cormorant', serif;
+    font-style: italic; font-size: 1.05rem;
+    color: var(--muted); margin-top: 1rem;
+  }
+
+  /* ── COOK MODE BUTTON ── */
+  .cook-mode-btn {
+    background: var(--sage);
+    color: white;
+    border: none;
+    border-radius: 99px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    padding: 0.5rem 1rem;
+    min-height: 40px;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 0.4rem;
+    white-space: nowrap;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .cook-mode-btn:active { background: var(--sage-light); }
+
+  /* ── COOK MODE OVERLAY ── */
+  .cook-overlay {
+    position: fixed; inset: 0;
+    background: linear-gradient(160deg, #2a3528 0%, #3a4a35 100%);
+    z-index: 1000;
+    display: none;
+    flex-direction: column;
+    padding: env(safe-area-inset-top, 1rem) 1.2rem env(safe-area-inset-bottom, 1.2rem);
+    color: white;
+  }
+  .cook-overlay.open { display: flex; animation: cookIn 0.3s ease; }
+  @keyframes cookIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .cook-header {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 0 0.5rem;
+    flex-shrink: 0;
+  }
+  .cook-progress-track {
+    flex: 1; height: 6px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 99px; overflow: hidden;
+  }
+  .cook-progress-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(to right, var(--matcha), #a8d088);
+    border-radius: 99px;
+    transition: width 0.35s ease;
+  }
+  .cook-close {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    border: none; color: white;
+    font-size: 1.1rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: background 0.2s;
+  }
+  .cook-close:active { background: rgba(255,255,255,0.2); }
+
+  .cook-body {
+    flex: 1;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 1rem 0;
+    overflow-y: auto;
+  }
+  .cook-step-count {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem; letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--matcha);
+    margin-bottom: 1.2rem;
+    font-weight: 500;
+  }
+  .cook-step-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 2.1rem;
+    line-height: 1.15;
+    color: #fff;
+    margin-bottom: 1.4rem;
+    max-width: 600px;
+  }
+  .cook-step-body {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 1.3rem;
+    line-height: 1.65;
+    color: rgba(255,255,255,0.85);
+    max-width: 560px;
+    margin-bottom: 1.8rem;
+  }
+
+  /* Cook timer */
+  .cook-timer {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+  .cook-timer.show { display: flex; }
+  .cook-timer-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.4rem;
+    color: var(--matcha);
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+  .cook-timer-display.done { color: #a8d088; }
+  .cook-timer-controls { display: flex; gap: 0.8rem; }
+  .cook-timer-btn {
+    background: var(--matcha);
+    color: #1a2416;
+    border: none;
+    border-radius: 99px;
+    font-family: 'Jost', sans-serif;
+    font-size: 1rem; font-weight: 500;
+    padding: 0.7rem 1.8rem;
+    min-height: 52px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .cook-timer-btn:active { opacity: 0.8; }
+  .cook-timer-btn.ghost {
+    background: rgba(255,255,255,0.12);
+    color: white;
+    padding: 0.7rem 1.2rem;
+  }
+  .cook-timer-btn.running { background: #d4956a; }
+
+  /* Cook nav */
+  .cook-nav {
+    display: flex; gap: 0.8rem;
+    flex-shrink: 0;
+    padding-top: 0.5rem;
+  }
+  .cook-nav-btn {
+    flex: 1;
+    background: var(--matcha);
+    color: #1a2416;
+    border: none;
+    border-radius: 16px;
+    font-family: 'Jost', sans-serif;
+    font-size: 1.05rem; font-weight: 500;
+    padding: 1.1rem;
+    min-height: 60px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .cook-nav-btn:active { opacity: 0.85; }
+  .cook-nav-btn.ghost {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    flex: 0 0 30%;
+  }
+  .cook-nav-btn:disabled { opacity: 0.3; cursor: default; }
+
+  @media (min-width: 480px) {
+    .cook-step-title { font-size: 2.6rem; }
+    .cook-step-body { font-size: 1.4rem; }
+    .cook-timer-display { font-size: 4rem; }
+    .cook-mode-btn:hover { background: var(--sage-light); }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade { animation: fadeUp 0.5s ease both; }
+  .fade-1 { animation-delay: 0.05s; }
+  .fade-2 { animation-delay: 0.1s; }
+  .fade-3 { animation-delay: 0.16s; }
+  .fade-4 { animation-delay: 0.22s; }
+  .fade-5 { animation-delay: 0.28s; }
+
+  /* ── DESKTOP ENHANCEMENTS ── */
+  @media (min-width: 480px) {
+    body { padding: 0 1.5rem 6rem; }
+    .hero { flex-direction: row; align-items: flex-start; padding: 3rem 0 1.5rem; }
+    .hero-top { flex: 1; flex-direction: column; gap: 0; }
+    .leaf-art { width: 80px; height: 100px; opacity: 0.18; }
+    .srv-btn { width: 28px; height: 28px; font-size: 1rem; }
+    .timer-wrap { grid-column: 2; padding-top: 0; border-top: none; margin-top: 0.7rem; }
+    .reset-btn { width: auto; padding: 0 1.8rem; }
+    .ing-row:hover { background: var(--sage-mist); }
+    .step:hover { border-color: var(--sage-pale); }
+    .timer-btn:hover { border-color: var(--sage); color: var(--sage); }
+    .reset-btn:hover { border-color: var(--sage); color: var(--sage); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero fade">
+  <div class="hero-top">
+    <div class="hero-left">
+      <p class="eyebrow" id="eyebrow">Receta Matutina · Anti-Estrés</p>
+      <h1 id="heroTitle">Morning<br><em>Calm</em> Matcha</h1>
+      <p class="hero-desc" id="heroDesc">Una bebida terapéutica para reducir el cortisol, calmar el sistema nervioso y empezar el día con enfoque y serenidad.</p>
+    </div>
+    <svg class="leaf-art" viewBox="0 0 80 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40 95 C40 95 5 70 5 35 C5 15 20 5 40 5 C60 5 75 15 75 35 C75 70 40 95 40 95Z" fill="#4a6741"/>
+      <line x1="40" y1="5" x2="40" y2="95" stroke="#6b8f61" stroke-width="1.5"/>
+      <line x1="40" y1="30" x2="18" y2="45" stroke="#6b8f61" stroke-width="1"/>
+      <line x1="40" y1="30" x2="62" y2="45" stroke="#6b8f61" stroke-width="1"/>
+      <line x1="40" y1="50" x2="22" y2="62" stroke="#6b8f61" stroke-width="1"/>
+      <line x1="40" y1="50" x2="58" y2="62" stroke="#6b8f61" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="btnEs" onclick="setLang('es')">ES</button>
+    <button class="lang-btn" id="btnEn" onclick="setLang('en')">EN</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- BENEFIT PILLS -->
+  <div class="benefits fade fade-1" id="pillsRow"></div>
+
+  <!-- META ROW -->
+  <div class="meta-row fade fade-2">
+    <div class="meta-info">
+      <div class="meta-item">
+        <div class="meta-val" id="metaTime">5'</div>
+        <div class="meta-label" id="metaTimeLabel">minutos</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-val" id="metaCal">~80</div>
+        <div class="meta-label" id="metaCalLabel">kcal</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-val" id="metaCaff">~35</div>
+        <div class="meta-label" id="metaCaffLabel">mg cafeína</div>
+      </div>
+    </div>
+    <div>
+      <div class="servings-ctrl">
+        <button class="srv-btn" onclick="changeServings(-1)">−</button>
+        <div>
+          <div class="srv-num" id="srvNum">1</div>
+          <div class="srv-label" id="srvLabel">porción</div>
+        </div>
+        <button class="srv-btn" onclick="changeServings(1)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INGREDIENTS -->
+  <div class="sec-header fade fade-2">
+    <span class="sec-title" id="ingSecTitle">Ingredientes</span>
+    <div class="sec-line"></div>
+  </div>
+  <div class="ing-list fade fade-2" id="ingList"></div>
+  <div class="ing-progress" id="ingProgress"></div>
+
+  <!-- STEPS -->
+  <div class="sec-header fade fade-3">
+    <span class="sec-title" id="stepSecTitle">Preparación</span>
+    <div class="sec-line"></div>
+    <button class="cook-mode-btn" id="cookModeBtn" onclick="openCook()">👨‍🍳 <span id="cookModeBtnLabel">Modo cocina</span></button>
+  </div>
+  <div class="steps-list fade fade-3" id="stepsList"></div>
+
+  <!-- BENEFIT CARD -->
+  <div class="benefit-card fade fade-4" id="benefitCard"></div>
+
+  <!-- NOTES -->
+  <div class="sec-header fade fade-4">
+    <span class="sec-title" id="noteSecTitle">Notas</span>
+    <div class="sec-line"></div>
+  </div>
+  <div class="notes-card fade fade-4" id="notesList"></div>
+
+  <button class="reset-btn fade fade-5" id="resetBtn" onclick="resetAll()">↺ Reiniciar</button>
+
+  <!-- LOVE MESSAGE -->
+  <div class="love-card fade fade-5">
+    <div class="love-heart">💚</div>
+    <div class="love-to" id="loveTo">Para</div>
+    <div class="love-name">Liliana</div>
+    <p class="love-text" id="loveText"></p>
+    <div class="love-sign" id="loveSign"></div>
+  </div>
+</div>
+
+<!-- COOK MODE OVERLAY -->
+<div class="cook-overlay" id="cookOverlay">
+  <div class="cook-header">
+    <div class="cook-progress-track"><div class="cook-progress-fill" id="cookProgressFill"></div></div>
+    <button class="cook-close" id="cookClose" onclick="closeCook()">✕</button>
+  </div>
+
+  <div class="cook-body">
+    <div class="cook-step-count" id="cookStepCount"></div>
+    <h2 class="cook-step-title" id="cookStepTitle"></h2>
+    <p class="cook-step-body" id="cookStepBody"></p>
+
+    <div class="cook-timer" id="cookTimer">
+      <div class="cook-timer-display" id="cookTimerDisplay">0:00</div>
+      <div class="cook-timer-controls">
+        <button class="cook-timer-btn" id="cookTimerStart" onclick="cookToggleTimer()"></button>
+        <button class="cook-timer-btn ghost" id="cookTimerReset" onclick="cookResetTimer()">↺</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cook-nav">
+    <button class="cook-nav-btn ghost" id="cookPrev" onclick="cookPrev()"></button>
+    <button class="cook-nav-btn" id="cookNext" onclick="cookNext()"></button>
+  </div>
+</div>
+
+<script>
+const DATA = {
+  es: {
+    eyebrow: "Receta Matutina · Anti-Estrés",
+    heroDesc: "Una bebida terapéutica para reducir el cortisol, calmar el sistema nervioso y empezar el día con enfoque y serenidad.",
+    pills: ["Reduce el cortisol", "Enfoque sin ansiedad", "Antiinflamatoria", "Sin crash de energía"],
+    metaTimeLabel: "minutos", metaCalLabel: "kcal", metaCaffLabel: "mg cafeína",
+    srvLabel: "porción",
+    ingSecTitle: "Ingredientes", stepSecTitle: "Preparación",
+    noteSecTitle: "Notas", resetBtn: "↺ Reiniciar receta",
+    loveTo: "Para",
+    loveText: "Mamá, preparé esta receta pensando en ti, en tus mañanas y en lo mucho que mereces empezar el día con calma. Cuídate, descansa, y recuerda que tu bienestar es lo más importante.",
+    loveSign: "Con todo mi amor 💚",
+    cookModeBtn: "Modo cocina",
+    cookStepCount: (n, t) => `Paso ${n} de ${t}`,
+    cookStart: "Iniciar", cookPause: "Pausar", cookDone: "¡Listo!",
+    cookPrev: "← Anterior", cookNext: "Siguiente →", cookFinish: "Finalizar ✓",
+    progress: (g, t) => g === t ? "✦ Todos los ingredientes listos" : g > 0 ? `${g} de ${t} ingredientes listos` : "",
+    progressComplete: true,
+    ingredients: [
+      { id: "matcha",   name: "Matcha ceremonial en polvo", qty: 1.5, unit: "cdta",  why: "L-teanina → calma sin somnolencia. Grado ceremonial = mayor concentración de L-teanina." },
+      { id: "milk",     name: "Leche de avena (sin azúcar)", qty: 200, unit: "ml",   why: "Avenantramidas que calman el sistema nervioso. Cremosa sin pesadez." },
+      { id: "water",    name: "Agua caliente (70–75°C)",    qty: 60,  unit: "ml",    why: "Temperatura exacta para no amargar el matcha ni destruir sus antioxidantes." },
+      { id: "ashwa",    name: "Ashwagandha en polvo",       qty: 0.5, unit: "cdta",  why: "Adaptógeno comprobado para reducir cortisol. Efecto acumulativo en 2–4 semanas." },
+      { id: "honey",    name: "Miel de abeja cruda",        qty: 1,   unit: "cdta",  why: "Triptófano → serotonina. Endulza sin pico de azúcar." },
+      { id: "cinn",     name: "Canela en polvo (Ceilán)",   qty: 0.25,unit: "cdta",  why: "Estabiliza el azúcar en sangre, clave para el manejo del estrés." },
+      { id: "vanilla",  name: "Extracto de vainilla pura",  qty: 0.25,unit: "cdta",  why: "Aromaterapia comestible — el olor a vainilla reduce la ansiedad." },
+    ],
+    steps: [
+      { title: "Tamiza el matcha",       body: "Tamiza 1½ cdta de matcha en tu taza. Este paso elimina los grumos y garantiza una textura sedosa. Si no tienes tamiz, revuelve bien antes de añadir el agua.",   timer: null },
+      { title: "Prepara el agua",        body: "Calienta agua a 70–75°C. Si solo tienes hervidor, deja que el agua hervida repose 2–3 minutos antes de usarla. El matcha nunca debe tener agua hirviendo.",         timer: 180 },
+      { title: "Bate el matcha",         body: "Vierte los 60ml de agua sobre el matcha tamizado. Bate en movimiento de 'W' o zigzag con un batidor de bambu (chasen) o un frother hasta obtener espuma suave.",  timer: 45  },
+      { title: "Calienta la leche",      body: "Calienta los 200ml de leche de avena a fuego bajo hasta que esté tibia (no hervir). Añade la ashwagandha, la canela y bate hasta integrar bien.",                    timer: 120 },
+      { title: "Une y finaliza",         body: "Vierte la leche de avena tibia con los adaptógenos sobre el matcha batido. Añade la miel y el extracto de vainilla. Mezcla suavemente con cuchara.",                timer: null },
+      { title: "Momento de presencia",   body: "Sostén la taza con ambas manos. Inhala el aroma del matcha y la vainilla por 3 respiraciones profundas antes de beber. Este pequeño ritual potencia el efecto calmante.",timer: null },
+    ],
+    benefit: {
+      title: "¿Por qué funciona para el estrés?",
+      items: [
+        { icon: "🍵", text: "La L-teanina del matcha aumenta las ondas alfa cerebrales — el estado de \"calma alerta\" que el meditador experimenta naturalmente." },
+        { icon: "🌿", text: "La ashwagandha reduce los niveles de cortisol hasta un 28% en estudios clínicos con uso diario por 60 días." },
+        { icon: "🫀", text: "La canela estabiliza la glucosa en sangre. Los picos y caídas de azúcar amplifican la respuesta al estrés y la ansiedad." },
+        { icon: "✨", text: "La miel cruda aporta triptófano, precursor de la serotonina — la hormona del bienestar y la calma." },
+      ]
+    },
+    notes: [
+      "La ashwagandha tiene efecto acumulativo. Para ver resultados en el estrés, debe tomarse diariamente durante 3–4 semanas.",
+      "Si tu mamá toma medicación para la tiroides o presión arterial, consultar con médico antes de usar ashwagandha — puede interactuar.",
+      "El matcha ceremonial (no el culinary grade) tiene mayor concentración de L-teanina. Vale la inversión para uso terapéutico.",
+      "Puede prepararse frío: batir el matcha en frío con agua a temperatura ambiente y servir sobre hielo con la leche fría.",
+      "Evitar después de las 3pm — la cafeína del matcha (~35mg) puede afectar el sueño en personas sensibles.",
+    ]
+  },
+  en: {
+    eyebrow: "Morning Recipe · Anti-Stress",
+    heroDesc: "A therapeutic drink to lower cortisol, calm the nervous system and start the day with focus and serenity.",
+    pills: ["Lowers cortisol", "Calm focus", "Anti-inflammatory", "No energy crash"],
+    metaTimeLabel: "minutes", metaCalLabel: "kcal", metaCaffLabel: "mg caffeine",
+    srvLabel: "serving",
+    ingSecTitle: "Ingredients", stepSecTitle: "Preparation",
+    noteSecTitle: "Notes", resetBtn: "↺ Reset recipe",
+    loveTo: "For",
+    loveText: "Mom, I made this recipe thinking of you, of your mornings, and of how much you deserve to start the day calmly. Take care of yourself, rest, and remember that your wellbeing matters most.",
+    loveSign: "With all my love 💚",
+    cookModeBtn: "Cook mode",
+    cookStepCount: (n, t) => `Step ${n} of ${t}`,
+    cookStart: "Start", cookPause: "Pause", cookDone: "Done!",
+    cookPrev: "← Back", cookNext: "Next →", cookFinish: "Finish ✓",
+    progress: (g, t) => g === t ? "✦ All ingredients ready" : g > 0 ? `${g} of ${t} ingredients ready` : "",
+    ingredients: [
+      { id: "matcha",   name: "Ceremonial matcha powder",   qty: 1.5, unit: "tsp",  why: "L-theanine → calm without drowsiness. Ceremonial grade has the highest L-theanine concentration." },
+      { id: "milk",     name: "Oat milk (unsweetened)",     qty: 200, unit: "ml",   why: "Avenanthramides that soothe the nervous system. Creamy without heaviness." },
+      { id: "water",    name: "Hot water (70–75°C / 167°F)",qty: 60,  unit: "ml",   why: "Exact temperature to avoid bitterness and preserve antioxidants." },
+      { id: "ashwa",    name: "Ashwagandha powder",         qty: 0.5, unit: "tsp",  why: "Clinically proven adaptogen to reduce cortisol. Cumulative effect over 2–4 weeks." },
+      { id: "honey",    name: "Raw honey",                  qty: 1,   unit: "tsp",  why: "Tryptophan → serotonin. Sweetens without a sugar spike." },
+      { id: "cinn",     name: "Cinnamon powder (Ceylon)",   qty: 0.25,unit: "tsp",  why: "Stabilizes blood sugar — key for stress management." },
+      { id: "vanilla",  name: "Pure vanilla extract",       qty: 0.25,unit: "tsp",  why: "Edible aromatherapy — the scent of vanilla measurably reduces anxiety." },
+    ],
+    steps: [
+      { title: "Sift the matcha",        body: "Sift 1½ tsp of matcha into your cup. This removes clumps and ensures a silky texture. If you have no sifter, stir well before adding water.",                                timer: null },
+      { title: "Prepare the water",      body: "Heat water to 70–75°C (167°F). If you only have a kettle, let boiled water rest 2–3 minutes before using. Matcha should never meet boiling water.",                      timer: 180 },
+      { title: "Whisk the matcha",       body: "Pour the 60ml of water over the sifted matcha. Whisk in a 'W' or zigzag motion with a bamboo whisk (chasen) or a frother until you get a soft foam.",                   timer: 45  },
+      { title: "Warm the milk",          body: "Warm the 200ml oat milk over low heat until just warm (don't boil). Add ashwagandha and cinnamon and whisk until fully blended.",                                          timer: 120 },
+      { title: "Combine and finish",     body: "Pour the warm oat milk with the adaptogens over the whisked matcha. Add honey and vanilla extract. Stir gently with a spoon.",                                             timer: null },
+      { title: "A moment of presence",   body: "Hold the cup in both hands. Breathe in the aroma of matcha and vanilla for 3 deep breaths before drinking. This small ritual amplifies the calming effect.",                timer: null },
+    ],
+    benefit: {
+      title: "Why this works for stress",
+      items: [
+        { icon: "🍵", text: "Matcha's L-theanine increases alpha brain waves — the 'alert calm' state that meditators naturally experience." },
+        { icon: "🌿", text: "Ashwagandha reduces cortisol levels by up to 28% in clinical studies with daily use over 60 days." },
+        { icon: "🫀", text: "Cinnamon stabilizes blood sugar. Sugar spikes and crashes directly amplify stress and anxiety responses." },
+        { icon: "✨", text: "Raw honey provides tryptophan, the precursor to serotonin — the wellbeing and calm hormone." },
+      ]
+    },
+    notes: [
+      "Ashwagandha has a cumulative effect. For stress relief, it must be taken daily for 3–4 weeks to see results.",
+      "If your mother takes thyroid or blood pressure medication, check with a doctor before using ashwagandha — it can interact.",
+      "Ceremonial grade matcha (not culinary grade) has higher L-theanine concentration. Worth the investment for therapeutic use.",
+      "Can be made iced: whisk matcha with room-temperature water and serve over ice with cold oat milk.",
+      "Avoid after 3pm — matcha's caffeine (~35mg) may affect sleep in sensitive individuals.",
+    ]
+  }
+};
+
+// ── STATE ──
+let lang = 'es';
+let servings = 1;
+let got = {};
+let stepsDone = {};
+let timers = {};
+
+function fmt(base, unit) {
+  const v = base * servings;
+  const r = Math.round(v * 4) / 4;
+  const d = r % 1 === 0 ? r : r.toFixed(2).replace(/\.?0+$/, '');
+  return `${d} ${unit}`;
+}
+function fmtT(s) { return `${Math.floor(s/60)}:${(s%60).toString().padStart(2,'0')}`; }
+
+// ── TIMER CHIME ──
+// Soft three-note bell using Web Audio API (no external files, works offline)
+let audioCtx = null;
+function playChime() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    // Gentle ascending notes (E5, G5, C6) — calm, not jarring
+    const notes = [659.25, 783.99, 1046.5];
+    notes.forEach((freq, idx) => {
+      const t = now + idx * 0.18;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0, t);
+      gain.gain.linearRampToValueAtTime(0.22, t + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.9);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(t);
+      osc.stop(t + 0.95);
+    });
+  } catch (e) { /* audio not available — fail silently */ }
+}
+
+function setLang(l) {
+  lang = l;
+  document.getElementById('btnEs').className = 'lang-btn' + (l==='es' ? ' active' : '');
+  document.getElementById('btnEn').className = 'lang-btn' + (l==='en' ? ' active' : '');
+  render();
+}
+
+function changeServings(d) {
+  servings = Math.max(1, Math.min(8, servings + d));
+  document.getElementById('srvNum').textContent = servings;
+  document.getElementById('metaCal').textContent = `~${80 * servings}`;
+  document.getElementById('metaCaff').textContent = `~${35 * servings}`;
+  const D = DATA[lang];
+  document.getElementById('srvLabel').textContent = servings === 1 ? D.srvLabel : D.srvLabel + 's';
+  renderIngredients();
+}
+
+function toggleGot(id) { got[id] = !got[id]; renderIngredients(); }
+function toggleStep(i) { stepsDone[i] = !stepsDone[i]; renderSteps(); }
+
+function startTimer(i, secs) {
+  if (timers[i]?.running) {
+    clearInterval(timers[i].interval); timers[i].running = false;
+    renderTimerUI(i); return;
+  }
+  if (!timers[i]) timers[i] = { remaining: secs, running: false, interval: null };
+  timers[i].running = true;
+  timers[i].interval = setInterval(() => {
+    timers[i].remaining--;
+    if (timers[i].remaining <= 0) { clearInterval(timers[i].interval); timers[i].running = false; timers[i].remaining = 0; playChime(); }
+    renderTimerUI(i);
+  }, 1000);
+  renderTimerUI(i);
+}
+
+function resetTimer(i, secs) {
+  if (timers[i]) clearInterval(timers[i].interval);
+  timers[i] = { remaining: secs, running: false, interval: null };
+  renderTimerUI(i);
+}
+
+function renderTimerUI(i) {
+  const t = timers[i]; if (!t) return;
+  const D = DATA[lang];
+  const disp = document.getElementById(`td-${i}`);
+  const btn  = document.getElementById(`tb-${i}`);
+  if (disp) disp.textContent = fmtT(t.remaining);
+  if (btn) {
+    btn.textContent = t.remaining === 0 ? '✓' : (t.running ? (lang==='es'?'Pausar':'Pause') : (lang==='es'?'Iniciar':'Start'));
+    btn.className = 'timer-btn' + (t.running ? ' running' : '');
+  }
+}
+
+function renderIngredients() {
+  const D = DATA[lang];
+  const list = document.getElementById('ingList');
+  const total = D.ingredients.length;
+  const done = D.ingredients.filter(i => got[i.id]).length;
+  list.innerHTML = '';
+  D.ingredients.forEach(item => {
+    const row = document.createElement('div');
+    row.className = 'ing-row' + (got[item.id] ? ' got' : '');
+    row.onclick = () => toggleGot(item.id);
+    row.innerHTML = `
+      <div class="ing-check">${got[item.id]?'✓':''}</div>
+      <div class="ing-body">
+        <div class="ing-name">${item.name}</div>
+        <div class="ing-why">${item.why}</div>
+      </div>
+      <div class="ing-qty">${fmt(item.qty, item.unit)}</div>`;
+    list.appendChild(row);
+  });
+  const prog = document.getElementById('ingProgress');
+  const msg = D.progress(done, total);
+  prog.textContent = msg;
+  prog.className = 'ing-progress' + (done === total && done > 0 ? ' complete' : '');
+}
+
+function renderSteps() {
+  const D = DATA[lang];
+  const list = document.getElementById('stepsList');
+  list.innerHTML = '';
+  const firstActive = D.steps.findIndex((_,i) => !stepsDone[i]);
+  D.steps.forEach((step, i) => {
+    const isDone = !!stepsDone[i];
+    const isActive = i === firstActive;
+    const card = document.createElement('div');
+    card.className = 'step' + (isDone?' done':'') + (isActive&&!isDone?' active':'');
+    card.onclick = () => toggleStep(i);
+    const t = timers[i] || (step.timer ? {remaining:step.timer,running:false} : null);
+    let timerHTML = '';
+    if (step.timer) {
+      const rem = t ? t.remaining : step.timer;
+      const running = t?.running || false;
+      timerHTML = `
+        <div class="timer-wrap">
+          <div class="timer-display" id="td-${i}">${fmtT(rem)}</div>
+          <button class="timer-btn${running?' running':''}" id="tb-${i}"
+            onclick="event.stopPropagation();startTimer(${i},${step.timer})">
+            ${rem===0?'✓':(running?(lang==='es'?'Pausar':'Pause'):(lang==='es'?'Iniciar':'Start'))}
+          </button>
+          <button class="timer-btn" onclick="event.stopPropagation();resetTimer(${i},${step.timer})">↺</button>
+        </div>`;
+    }
+    card.innerHTML = `
+      <div class="step-num">${isDone?'✓':i+1}</div>
+      <div class="step-title">${step.title}</div>
+      <div class="step-body">${step.body}</div>
+      ${timerHTML}`;
+    list.appendChild(card);
+  });
+}
+
+function render() {
+  const D = DATA[lang];
+  document.getElementById('eyebrow').textContent = D.eyebrow;
+  document.getElementById('heroDesc').textContent = D.heroDesc;
+  document.getElementById('metaTimeLabel').textContent = D.metaTimeLabel;
+  document.getElementById('metaCalLabel').textContent = D.metaCalLabel;
+  document.getElementById('metaCaffLabel').textContent = D.metaCaffLabel;
+  document.getElementById('ingSecTitle').textContent = D.ingSecTitle;
+  document.getElementById('stepSecTitle').textContent = D.stepSecTitle;
+  document.getElementById('noteSecTitle').textContent = D.noteSecTitle;
+  document.getElementById('resetBtn').textContent = D.resetBtn;
+  document.getElementById('loveTo').textContent = D.loveTo;
+  document.getElementById('loveText').textContent = D.loveText;
+  document.getElementById('loveSign').textContent = D.loveSign;
+  document.getElementById('cookModeBtnLabel').textContent = D.cookModeBtn;
+  document.getElementById('srvLabel').textContent = servings === 1 ? D.srvLabel : D.srvLabel + 's';
+
+  // Pills
+  const pillsRow = document.getElementById('pillsRow');
+  pillsRow.innerHTML = '';
+  D.pills.forEach(p => {
+    const el = document.createElement('div');
+    el.className = 'pill';
+    el.innerHTML = `<span class="pill-dot"></span>${p}`;
+    pillsRow.appendChild(el);
+  });
+
+  renderIngredients();
+  renderSteps();
+
+  // Benefit card
+  const bc = document.getElementById('benefitCard');
+  bc.innerHTML = `<div class="bc-title">${D.benefit.title}</div>
+    <div class="bc-items">${D.benefit.items.map(i=>`
+      <div class="bc-item"><span class="bc-icon">${i.icon}</span><span class="bc-text">${i.text}</span></div>`).join('')}
+    </div>`;
+
+  // Notes
+  const nl = document.getElementById('notesList');
+  nl.innerHTML = D.notes.map(n=>`
+    <div class="note-item"><span class="note-dot">●</span>${n}</div>`).join('');
+}
+
+function resetAll() {
+  got={}; stepsDone={};
+  Object.values(timers).forEach(t=>clearInterval(t.interval));
+  timers={};
+  servings=1;
+  document.getElementById('srvNum').textContent=1;
+  document.getElementById('metaCal').textContent='~80';
+  document.getElementById('metaCaff').textContent='~35';
+  render();
+}
+
+// ── COOK MODE ──
+let cookIdx = 0;
+let cookTimer = { interval: null, remaining: 0, running: false };
+
+function openCook() {
+  cookIdx = 0;
+  document.getElementById('cookOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  renderCook();
+}
+
+function closeCook() {
+  if (cookTimer.interval) clearInterval(cookTimer.interval);
+  cookTimer = { interval: null, remaining: 0, running: false };
+  document.getElementById('cookOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function cookPrev() { if (cookIdx > 0) { cookIdx--; renderCook(); } }
+function cookNext() {
+  const D = DATA[lang];
+  if (cookIdx < D.steps.length - 1) { cookIdx++; renderCook(); }
+  else { closeCook(); }
+}
+
+function cookToggleTimer() {
+  const D = DATA[lang];
+  const step = D.steps[cookIdx];
+  if (!step.timer) return;
+  if (cookTimer.running) {
+    clearInterval(cookTimer.interval);
+    cookTimer.running = false;
+    renderCookTimer();
+    return;
+  }
+  if (cookTimer.remaining <= 0) cookTimer.remaining = step.timer;
+  cookTimer.running = true;
+  cookTimer.interval = setInterval(() => {
+    cookTimer.remaining--;
+    if (cookTimer.remaining <= 0) {
+      clearInterval(cookTimer.interval);
+      cookTimer.running = false;
+      cookTimer.remaining = 0;
+      playChime();
+    }
+    renderCookTimer();
+  }, 1000);
+  renderCookTimer();
+}
+
+function cookResetTimer() {
+  const D = DATA[lang];
+  const step = D.steps[cookIdx];
+  if (cookTimer.interval) clearInterval(cookTimer.interval);
+  cookTimer = { interval: null, remaining: step.timer || 0, running: false };
+  renderCookTimer();
+}
+
+function renderCookTimer() {
+  const D = DATA[lang];
+  const step = D.steps[cookIdx];
+  const wrap = document.getElementById('cookTimer');
+  if (!step.timer) { wrap.classList.remove('show'); return; }
+  wrap.classList.add('show');
+  const disp = document.getElementById('cookTimerDisplay');
+  const startBtn = document.getElementById('cookTimerStart');
+  disp.textContent = fmtT(cookTimer.remaining);
+  disp.className = 'cook-timer-display' + (cookTimer.remaining === 0 ? ' done' : '');
+  if (cookTimer.remaining === 0) {
+    startBtn.textContent = D.cookDone;
+    startBtn.className = 'cook-timer-btn';
+  } else {
+    startBtn.textContent = cookTimer.running ? D.cookPause : D.cookStart;
+    startBtn.className = 'cook-timer-btn' + (cookTimer.running ? ' running' : '');
+  }
+}
+
+function renderCook() {
+  const D = DATA[lang];
+  const step = D.steps[cookIdx];
+  const total = D.steps.length;
+
+  document.getElementById('cookStepCount').textContent = D.cookStepCount(cookIdx + 1, total);
+  document.getElementById('cookStepTitle').textContent = step.title;
+  document.getElementById('cookStepBody').textContent = step.body;
+  document.getElementById('cookProgressFill').style.width = ((cookIdx + 1) / total * 100) + '%';
+
+  if (cookTimer.interval) clearInterval(cookTimer.interval);
+  cookTimer = { interval: null, remaining: step.timer || 0, running: false };
+  document.getElementById('cookTimerReset').textContent = '↺';
+  renderCookTimer();
+
+  const prevBtn = document.getElementById('cookPrev');
+  const nextBtn = document.getElementById('cookNext');
+  prevBtn.textContent = D.cookPrev;
+  prevBtn.disabled = cookIdx === 0;
+  nextBtn.textContent = cookIdx === total - 1 ? D.cookFinish : D.cookNext;
+}
+
+document.addEventListener('keydown', e => {
+  const open = document.getElementById('cookOverlay').classList.contains('open');
+  if (!open) return;
+  if (e.key === 'Escape') closeCook();
+  if (e.key === 'ArrowRight') cookNext();
+  if (e.key === 'ArrowLeft') cookPrev();
+});
+
+render();
+</script>
+</body>
+</html>
